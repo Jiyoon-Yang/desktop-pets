@@ -1,14 +1,27 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+
+const navLinks = [
+  { href: "/shop", label: "상점" },
+  { href: "/about", label: "더 알아보기" },
+];
 
 export function Header() {
   return (
-    <header className="flex items-center justify-between px-6 py-4">
+    <header className="grid grid-cols-3 items-center px-6 py-4">
       <Link href="/" className="font-bold">
-        {site.name}
+        LOGO
       </Link>
-      <nav className="flex items-center gap-4 text-sm">
-        <Link href="/shop">구매</Link>
+      <nav
+        aria-label="주요 메뉴"
+        className="flex justify-center gap-8 text-sm font-medium"
+      >
+        {navLinks.map((l) => (
+          <Link key={l.href} href={l.href} className="hover:underline">
+            {l.label}
+          </Link>
+        ))}
+      </nav>
+      <div className="flex items-center justify-end gap-4 text-sm">
         <Link href="/login">로그인</Link>
         <Link
           href="/#download"
@@ -16,7 +29,7 @@ export function Header() {
         >
           다운로드
         </Link>
-      </nav>
+      </div>
     </header>
   );
 }
