@@ -12,6 +12,35 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* 바탕화면 세계: 틸 바탕화면 위 회백색 창, 주황 하나가 가격·선택·주 행동을 맡는다 */
+@theme {
+  --color-desk: #1f6e68;
+  --color-window: #f4f4f2;
+  --color-titlebar: #e6e6e2;
+  --color-accent: #ff8a3d;
+  --color-accent-ink: #a8470a; /* 밝은 바탕 위 가격 글자용 (주황은 대비 부족) */
+
+  --animate-hop: hop 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  @keyframes hop {
+    0% {
+      transform: translateY(32px) scale(1.08, 0.88);
+      opacity: 0;
+    }
+    55% {
+      transform: translateY(-10px) scale(0.96, 1.05);
+      opacity: 1;
+    }
+    100% {
+      transform: none;
+    }
+  }
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #171717;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
