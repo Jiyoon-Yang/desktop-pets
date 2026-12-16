@@ -16,10 +16,17 @@ export function Footer() {
   ];
 
   return (
-    <footer className="mt-auto border-t border-foreground/10 px-6 py-8 text-xs text-foreground/60">
-      <nav className="mb-4 flex gap-4">
+    <footer className="mt-auto bg-desk-deep px-6 py-8 text-xs text-white/80">
+      <nav
+        aria-label="약관"
+        className="mb-4 flex gap-4 font-semibold text-white"
+      >
         {legalLinks.map((l) => (
-          <Link key={l.href} href={l.href}>
+          <Link
+            key={l.href}
+            href={l.href}
+            className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
             {l.label}
           </Link>
         ))}

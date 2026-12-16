@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { Dock } from "@/components/Desk";
 import { PetWindow } from "./_components/PetWindow";
 
 export const metadata: Metadata = { title: "상점" };
@@ -25,23 +25,7 @@ export default function ShopPage() {
         </DeskIcon>
       </nav>
 
-      <div
-        aria-hidden
-        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 items-end gap-3 rounded-3xl bg-white/20 px-4 pt-2 pb-3 lg:flex"
-      >
-        {dockPets.map((id) => (
-          <span key={id} className="relative size-14">
-            <Image
-              src={`/pets/${id}.png`}
-              alt=""
-              fill
-              sizes="56px"
-              loading="eager"
-              className="object-contain object-bottom"
-            />
-          </span>
-        ))}
-      </div>
+      <Dock pets={dockPets} />
     </div>
   );
 }

@@ -3,9 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { PET_PRICE, pets, type Pet } from "@/lib/pets";
-
-const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
+import { DeskWindow, primaryButton, textLink } from "@/components/Desk";
+import { PET_PRICE, pets, won, type Pet } from "@/lib/pets";
 
 // 상점 = 바탕화면 위 창 하나. 고른 펫이 창 제목줄 위로 올라앉는다.
 export function PetWindow() {
@@ -13,33 +12,49 @@ export function PetWindow() {
   const sitter = picked ?? pets[0];
 
   return (
-    <section
+    <DeskWindow
       aria-labelledby="shop-title"
-      className="relative mx-auto mt-32 flex w-full max-w-[65rem] flex-col rounded-2xl bg-window shadow-[0_30px_60px_-12px_rgba(0,0,0,0.45)] lg:mx-0 lg:h-[min(43rem,calc(100svh-13rem))] lg:min-h-[30rem]"
+      title={`펫 상점${picked ? ` — ${picked.name}` : ""}`}
+      sitter={sitter.id}
+      className="mx-auto mt-32 max-w-[65rem] lg:mx-0 lg:h-[min(43rem,calc(100svh-13rem))] lg:min-h-[30rem]"
+      status={
+        <>
+          <p
+            aria-live="polite"
+            className={`text-sm sm:text-base ${picked ? "max-sm:sr-only" : ""}`}
+          >
+            {picked ? (
+              <>
+                <b>{picked.name}</b> · {won(PET_PRICE)}
+              </>
+            ) : (
+              "마음에 드는 아이를 눌러 보세요"
+            )}
+          </p>
+          {picked ? (
+            <div className="flex items-center gap-4 max-sm:w-full max-sm:justify-between sm:gap-5">
+              <Link href={`/shop/${picked.id}`} className={textLink}>
+                자세히 보기
+              </Link>
+              <Link
+                href={`/checkout?product=${picked.id}`}
+                className={primaryButton}
+              >
+                {picked.name} 데려오기
+              </Link>
+            </div>
+          ) : (
+            <button
+              type="button"
+              disabled
+              className="rounded-lg bg-black/10 px-5 py-2.5 font-bold text-foreground/45"
+            >
+              데려오기
+            </button>
+          )}
+        </>
+      }
     >
-      <span
-        key={sitter.id}
-        className="pointer-events-none absolute right-10 bottom-[calc(100%-0.5rem)] size-24 drop-shadow-[0_6px_6px_rgba(0,0,0,0.25)] motion-safe:animate-hop sm:right-20 sm:size-30"
-      >
-        <Image
-          src={`/pets/${sitter.id}.png`}
-          alt=""
-          fill
-          sizes="120px"
-          loading="eager"
-          className="object-contain object-bottom"
-        />
-      </span>
-
-      <div className="flex h-11 shrink-0 items-center gap-2 rounded-t-2xl border-b border-black/10 bg-titlebar px-4">
-        <span aria-hidden className="size-3 rounded-full bg-[#ff5f57]" />
-        <span aria-hidden className="size-3 rounded-full bg-[#febc2e]" />
-        <span aria-hidden className="size-3 rounded-full bg-[#28c840]" />
-        <span className="ml-3 text-sm font-bold">
-          펫 상점{picked && ` — ${picked.name}`}
-        </span>
-      </div>
-
       <div className="[scrollbar-width:thin] [scrollbar-color:rgb(0_0_0/0.25)_transparent] px-5 pt-7 pb-8 sm:px-10 sm:pt-9 lg:flex-1 lg:overflow-y-auto">
         <h1
           id="shop-title"
@@ -92,34 +107,6 @@ export function PetWindow() {
           })}
         </ul>
       </div>
-
-      <div className="sticky bottom-0 flex h-16 shrink-0 items-center justify-between gap-4 rounded-b-2xl border-t border-black/10 bg-titlebar px-4 sm:px-6 lg:static">
-        <p aria-live="polite" className="text-sm sm:text-base">
-          {picked ? (
-            <>
-              <b>{picked.name}</b> · {won(PET_PRICE)}
-            </>
-          ) : (
-            "마음에 드는 아이를 눌러 보세요"
-          )}
-        </p>
-        {picked ? (
-          <Link
-            href={`/checkout?product=${picked.id}`}
-            className="rounded-lg bg-accent px-5 py-2.5 font-bold text-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-          >
-            {picked.name} 데려오기
-          </Link>
-        ) : (
-          <button
-            type="button"
-            disabled
-            className="rounded-lg bg-black/10 px-5 py-2.5 font-bold text-foreground/45"
-          >
-            데려오기
-          </button>
-        )}
-      </div>
-    </section>
+    </DeskWindow>
   );
 }

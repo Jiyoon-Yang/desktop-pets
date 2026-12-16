@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
+import { DeskPage } from "@/components/Desk";
 
 export const metadata: Metadata = { title: "더 알아보기" };
 
 export default function AboutPage() {
   return (
-    <section className="mx-auto w-full max-w-3xl px-6 py-16">
-      <h1 className="text-2xl font-bold">더 알아보기</h1>
-      <p className="mt-4 text-foreground/60">
+    <DeskPage title="더 알아보기" windowTitle="더 알아보기 — 문서">
+      <p className="mt-4 max-w-[65ch] text-foreground/60">
         TODO: 기능 소개 (검색 노출용 텍스트 위주)
       </p>
-    </section>
+    </DeskPage>
   );
 }

@@ -25,3 +25,7 @@ export const pets = [
 ];
 
 export type Pet = (typeof pets)[number];
+
+export const findPet = (id: unknown) => pets.find((p) => p.id === id);
+
+export const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
