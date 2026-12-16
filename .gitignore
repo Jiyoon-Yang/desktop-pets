@@ -1,3 +1,6 @@
 .DS_Store
 .playwright-mcp/
 .vercel
+
+# Claude Code 개인 설정 (이 컴퓨터 전용)
+.claude/settings.local.json
